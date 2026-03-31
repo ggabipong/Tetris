@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 테트리스 🐱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Hold Block -->
+        <div class="side-panel left">
+            <h2>Hold</h2>
+            <div class="canvas-container">
+                <canvas id="hold-canvas" width="80" height="80"></canvas>
+            </div>
+            <div class="controls-help">
+                <p><kbd>C</kbd> Hold</p>
+                <p><kbd>Space</kbd> Hard Drop</p>
+                <p><kbd>↑</kbd> Rotate Right</p>
+                <p><kbd>Z</kbd> Rotate Left</p>
+                <p><kbd>P</kbd> Pause/Resume</p>
+            </div>
+        </div>
+
+        <!-- Main Game Board -->
+        <div class="main-panel">
+            <div class="header">
+                <h1>고양이 테트리스 🐾</h1>
+                <div class="stats">
+                    <p>Score: <span id="score">0</span></p>
+                    <p>Level: <span id="level">1</span></p>
+                    <p>Lines: <span id="lines">0</span></p>
+                </div>
+            </div>
+            <div class="canvas-container main-canvas-container">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btn-start">게임 시작</button>
+                <button id="btn-pause" disabled>일시정지</button>
+            </div>
+        </div>
+
+        <!-- Next Block -->
+        <div class="side-panel right">
+            <h2>Next</h2>
+            <div class="canvas-container">
+                <canvas id="next-canvas" width="80" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div id="game-over" class="modal hidden">
+        <h2>게임 오버 😿</h2>
+        <p>최종 점수: <span id="final-score">0</span></p>
+        <button id="btn-restart">새 게임 시작</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
